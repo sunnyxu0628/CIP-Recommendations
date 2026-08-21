@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course CIP Recommendation Documentation</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#ffffff;--muted:#6b7280;--text:#111827;--border:#e5e7eb;--accent:#2563eb;--accent-soft:#eef2ff;--warn:#f59e0b;--warn-soft:#fffbeb;--good:#059669;--good-soft:#ecfdf5;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    *{box-sizing:border-box} body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}.container{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+    header,section{border:1px solid var(--border);background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)} header{padding:26px;border-top:5px solid var(--accent)} section{margin-top:20px;padding:22px}
+    h1{margin:0 0 6px;font-size:30px;line-height:1.2} h2{margin:0 0 12px;font-size:20px;line-height:1.3} h3{margin:18px 0 8px;font-size:15px;color:#1f2937} p{margin:8px 0 0}.sub,.muted{color:var(--muted)}.sub{margin:0}.section-intro{margin:0 0 14px;color:var(--muted)}
+    .meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}.meta{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#f9fafb}.meta .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.meta .v{margin-top:4px;font-size:14px;font-family:var(--mono);overflow-wrap:anywhere}
+    nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:#f3f4f6;font-size:13px;color:var(--text)}.pill:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:none}
+    .note{border-left:4px solid var(--warn);padding:12px 14px;background:var(--warn-soft);border-radius:8px;margin:12px 0 16px}.note.good{border-left-color:var(--good);background:var(--good-soft)}.callout{padding:12px 14px;border:1px solid var(--border);background:#f8fafc;border-radius:10px;margin-top:12px}
+    ul,ol{margin:8px 0 0 20px} li{margin:4px 0} code,.code{font-family:var(--mono);background:#f3f4f6;border:1px solid var(--border);padding:2px 6px;border-radius:6px;font-size:13px}
+    .table-wrap{width:100%;overflow-x:auto;margin-top:10px;border:1px solid var(--border);border-radius:10px} table{width:100%;border-collapse:separate;border-spacing:0;min-width:680px} th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;font-size:14px} th{background:#f3f4f6;text-align:left;font-size:13px;color:#374151;text-transform:uppercase;letter-spacing:.06em} tr:last-child td{border-bottom:none}
+    .mindmap{margin-top:12px;padding:18px;border:1px dashed var(--accent);border-radius:12px;background:#f8fafc}.mindmap ul{list-style:none;margin:0;padding-left:18px}.mindmap li{margin:8px 0;padding-left:14px;position:relative}.mindmap li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:#9ca3af}.node{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);font-family:var(--mono);font-size:13px}
+    .flow-map{margin-top:12px;padding:18px;border:1px dashed var(--accent);border-radius:12px;background:#f8fafc}.map-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:12px 0}.map-card{padding:14px;border:1px solid var(--border);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.04)}.map-card.primary{border-color:var(--accent);background:var(--accent-soft)}.map-card.warning{border-color:var(--warn);background:var(--warn-soft)}.map-card.good{border-color:var(--good);background:var(--good-soft)}.map-title{margin:0 0 8px;font-family:var(--mono);font-size:13px;font-weight:700;color:#1f2937}.map-arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--mono);font-size:13px;white-space:nowrap}.preview{display:block;width:100%;border:1px solid var(--border);border-radius:10px;margin-top:12px;background:#fff}
+    footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center}@media (max-width:760px){.meta-grid,.map-row{grid-template-columns:1fr}.map-arrow{justify-content:flex-start}h1{font-size:26px}table{min-width:600px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="top">
+      <h1>Course CIP Code Recommendation Documentation</h1>
+      <p class="sub">Portfolio documentation for an NLP workflow that recommends course CIP codes from course titles and descriptions.</p>
+      <div class="meta-grid">
+        <div class="meta"><div class="k">Deliverable</div><div class="v">CIP recommendation script and reviewer workbook preview</div></div>
+        <div class="meta"><div class="k">Script</div><div class="v">github_portfolio/cip_recommender.py</div></div>
+        <div class="meta"><div class="k">Documentation</div><div class="v">github_portfolio/documentation.html</div></div>
+        <div class="meta"><div class="k">Data Included</div><div class="v">None; preview rows are illustrative only</div></div>
+        <div class="meta"><div class="k">Primary Method</div><div class="v">sentence-transformers/all-MiniLM-L6-v2</div></div>
+        <div class="meta"><div class="k">Fallback Method</div><div class="v">TF-IDF cosine similarity</div></div>
+      </div>
+      <nav aria-label="Section navigation">
+        <a class="pill" href="#context">Context</a>
+        <a class="pill" href="#inputs">Inputs</a>
+        <a class="pill" href="#workflow">Workflow</a>
+        <a class="pill" href="#model">Model Logic</a>
+        <a class="pill" href="#output">Output Preview</a>
+        <a class="pill" href="#validation">Validation</a>
+      </nav>
+    </header>
+
+    <section id="context">
+      <h2>1. Context and Project Brief</h2>
+      <h3>Purpose</h3>
+      <p>
+        This project recommends Classification of Instructional Programs (CIP)
+        codes for courses by combining rule-based curriculum crosswalk logic
+        with natural language processing. The workflow is course-focused and
+        does not include program-level analysis.
+      </p>
+
+      <h3>Primary Questions</h3>
+      <ul>
+        <li>Which CIP codes are valid candidates for a course based on its TOP code?</li>
+        <li>Among those valid candidates, which CIP title and definition best match the course title and description?</li>
+        <li>Which recommendations are weak enough to require human review?</li>
+      </ul>
+
+      <h3>Recommended Use</h3>
+      <p>
+        Use the output as a decision-support file. The recommendation, candidate
+        list, and similarity score should support curriculum review rather than
+        replace subject-matter judgment.
+      </p>
+    </section>
+
+    <section id="inputs">
+      <h2>2. Inputs and References</h2>
+      <p class="section-intro">
+        The public portfolio folder does not include raw data. The script is
+        written around the actual local export structures used in the project,
+        so it can be run against authorized local files without renaming them
+        into generic sample schemas.
+      </p>
+      <div class="table-wrap" role="region" aria-label="Input schema">
+        <table>
+          <thead>
+            <tr><th>Local Source</th><th>Required Columns</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Active Courses Credit Colleges_TOP_CIP...with_TOP_CTE_Flag.xlsx</code></td>
+              <td><code>Course_Subject Code, Course Course Number, Course Title, Course_Campus (Multi) Title, Course_CB Codes_CB03 Code, TOP Code CTE Flag, CIP Code</code></td>
+              <td>Provides active course records, TOP codes, current CIP codes, and CTE status from Meta.</td>
+            </tr>
+            <tr>
+              <td><code>X_CM_CATALOG_DESCR_1912030799.csv</code></td>
+              <td><code>Campus, Subject, Catalog, Long Title, Course Description, TOPS (CB03), SAM (CB09)</code></td>
+              <td>Adds the course description text used for NLP matching.</td>
+            </tr>
+            <tr>
+              <td><code>Lookup_ Revised Code Crosswalk_TOP-CIP Crosswalk_Table.csv</code></td>
+              <td><code>TOP Code - TOP Title, TOP Category, CIP Code - CIP Title, CIP Category</code></td>
+              <td>Maps each TOP code to valid CIP candidates and identifies CTE/Both/Not CTE status.</td>
+            </tr>
+            <tr>
+              <td><code>CIPCode2020.doc</code></td>
+              <td>NCES CIP definition text parsed from the HTML-formatted DOC file.</td>
+              <td>Adds CIP definition text for semantic comparison.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <strong>Privacy note:</strong> Raw institutional files, generated
+        workbooks, and source exports are intentionally not included in this
+        portfolio artifact.
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>3. Data, Methods, and NLP Workflow</h2>
+      <p class="section-intro">
+        The workflow first constrains the search space using curriculum rules,
+        then applies text similarity only within valid CIP candidates.
+      </p>
+
+      <h3>Process Map</h3>
+      <div class="mindmap" aria-label="CIP recommendation workflow mind map">
+        <ul>
+          <li><span class="node">COURSE INPUTS</span>
+            <ul>
+              <li>Course ID, title, description, TOP code, and current CIP code.</li>
+              <li>TOP and CIP code fields are normalized before matching.</li>
+            </ul>
+          </li>
+          <li><span class="node">CANDIDATE FILTERING</span>
+            <ul>
+              <li>Use TOP-CIP crosswalk to identify valid CIP options.</li>
+              <li>Keep only allowed CIP flags, such as CTE and Both.</li>
+            </ul>
+          </li>
+          <li><span class="node">SEMANTIC SCORING</span>
+            <ul>
+              <li>Compare course title and description to CIP title and definition.</li>
+              <li>Use sentence-transformer embeddings, with TF-IDF as fallback.</li>
+            </ul>
+          </li>
+          <li><span class="node">FINAL OUTPUTS</span>
+            <ul>
+              <li>Recommended CIP code, title, candidate list, score, and review flag.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <h3>Run Command</h3>
+      <div class="callout">
+        <code>python cip_recommender.py --meta-courses path/to/meta_courses.xlsx --course-descriptions path/to/X_CM_CATALOG_DESCR.csv --crosswalk path/to/top_cip_crosswalk.csv --cip-definitions path/to/CIPCode2020.doc --output city_cte_cip_recommendations_review.xlsx --allowed-flags CTE Both --college City --course-top-flag CTE</code>
+      </div>
+      <p>
+        Use an <code>.xlsx</code> output path to create a subject-tab reviewer
+        workbook similar to the original college-level files. Use <code>.csv</code>
+        for a flat export. Use <code>--college</code> and
+        <code>--course-top-flag</code> when recreating a college-specific CTE
+        workbook such as the City CTE review file.
+      </p>
+    </section>
+
+    <section id="model">
+      <h2>4. Model Logic and Recommendation Rules</h2>
+      <h3>Recommendation Flow</h3>
+      <div class="flow-map" aria-label="Recommendation decision flow">
+        <div class="map-row">
+          <div class="map-card primary">
+            <p class="map-title">TOP-CIP Crosswalk</p>
+            <p>Find all CIP codes mapped to the course TOP code.</p>
+          </div>
+          <div class="map-arrow">then</div>
+          <div class="map-card primary">
+            <p class="map-title">CTE / Both Filter</p>
+            <p>Keep only CIP codes with allowed flags for the run.</p>
+          </div>
+        </div>
+        <div class="map-row">
+          <div class="map-card">
+            <p class="map-title">Single Candidate</p>
+            <p>Recommend the only valid crosswalk option.</p>
+          </div>
+          <div class="map-arrow">or</div>
+          <div class="map-card good">
+            <p class="map-title">Multiple Candidates</p>
+            <p>Rank candidates using semantic similarity.</p>
+          </div>
+        </div>
+        <div class="map-row">
+          <div class="map-card warning">
+            <p class="map-title">Low Score</p>
+            <p>Keep the recommendation but flag the row for review.</p>
+          </div>
+          <div class="map-arrow">with</div>
+          <div class="map-card">
+            <p class="map-title">Review Fields</p>
+            <p>Export candidate count, candidate list, score, and method.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Similarity Formula</h3>
+      <p>
+        For multi-candidate courses, the script blends title similarity with
+        full-text similarity:
+      </p>
+      <div class="callout">
+        <code>score = 0.40 * title_similarity + 0.60 * full_text_similarity</code>
+      </div>
+      <p>
+        The title component anchors the match to the field name. The full-text
+        component uses richer information from the course description and CIP
+        definition.
+      </p>
+    </section>
+
+    <section id="output">
+      <h2>5. Output Preview</h2>
+      <p class="section-intro">
+        The preview below uses illustrative rows only. It shows the review
+        fields included in the final recommendation workbook.
+      </p>
+      <img
+        class="preview"
+        src="assets/final_output_preview.png"
+        alt="Preview table showing CIP recommendations, candidate counts, similarity scores, and confidence flags"
+      />
+      <h3>Output Fields</h3>
+      <div class="table-wrap" role="region" aria-label="Output fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Why It Matters</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>college, subject, catalog</code></td><td>Review identifiers carried forward from the real course exports.</td></tr>
+            <tr><td><code>top_code, top_flag</code></td><td>The TOP code and CTE status used to filter eligible CIP candidates.</td></tr>
+            <tr><td><code>recommended_cip</code></td><td>The selected CIP code.</td></tr>
+            <tr><td><code>candidate_cips</code></td><td>The valid CIP options considered after crosswalk filtering.</td></tr>
+            <tr><td><code>similarity_score</code></td><td>The model score used for semantic recommendations.</td></tr>
+            <tr><td><code>confidence_flag</code></td><td>A quick review signal based on score strength or rule-based assignment.</td></tr>
+            <tr><td><code>recommendation_method</code></td><td>Documents whether the row used semantic similarity, a single candidate, or existing aligned CIP logic.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="validation">
+      <h2>6. Validation and Limitations</h2>
+      <ul>
+        <li>Confirm source files contain the required columns before running.</li>
+        <li>Check row counts before and after candidate filtering.</li>
+        <li>Review rows with low similarity scores or no valid candidates.</li>
+        <li>Spot-check recommendations against course descriptions and CIP definitions.</li>
+        <li>Use human review before finalizing CIP code changes.</li>
+      </ul>
+
+      <div class="note">
+        <strong>Limitation:</strong> Semantic matching can identify the closest
+        available text match, but it cannot guarantee policy or curriculum
+        correctness. Weak matches should be treated as review prompts.
+      </div>
+      <div class="note good">
+        <strong>Portfolio scope:</strong> This public folder highlights the NLP
+        and text-analysis workflow without including raw institutional data.
+      </div>
+      <p><a href="#top">Back to top</a></p>
+    </section>
+
+    <footer>Course CIP Code Recommendation Documentation | Portfolio artifact</footer>
+  </div>
+</body>
+</html>

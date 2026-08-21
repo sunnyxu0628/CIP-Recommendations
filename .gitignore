@@ -1,0 +1,35 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Keep generated workbooks and private institutional data out of GitHub.
+*.csv
+*.xlsx
+*.xls
+*.xlsm
+*.doc
+*.docx
+*.pdf
+*.ipynb
+*.json
+
+# Re-include synthetic public examples and configuration templates.
+!data/
+!data/sample_*.csv
+!configs/
+!configs/sample_courses.json
+!pyproject.toml
+
+# Local project outputs.
+outputs/
+Output/
+Data_Raw/
+CTE/
+Non-CTE/
+Programs_CIP_Analysis/
+Scripts/
